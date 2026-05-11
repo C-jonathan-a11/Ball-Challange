@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://dvpyqm0cehyni"]
+
+[ext_resource type="Script" uid="uid://c7c8uj6kfl7cw" path="res://cup.gd" id="1_mf33u"]
+[ext_resource type="Texture2D" uid="uid://xi0etobo2r3d" path="res://Cup.png" id="1_txe44"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mf33u"]
+atlas = ExtResource("1_txe44")
+region = Rect2(0, 0, 338, 368)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5218k"]
+atlas = ExtResource("1_txe44")
+region = Rect2(338, 0, 338, 368)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t7sk4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mf33u")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5218k")
+}],
+"loop": true,
+"name": &"poisen",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_txe44"]
+size = Vector2(13, 207)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mf33u"]
+size = Vector2(231, 91)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mf33u"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5218k"]
+bg_color = Color(0, 0.501961, 0, 0.282353)
+
+[sub_resource type="Animation" id="Animation_mf33u"]
+resource_name = "Disabled"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Area2D:collision_layer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D:collision_mask")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_5218k"]
+resource_name = "Enabled"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Area2D:collision_layer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D:collision_mask")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5218k"]
+_data = {
+&"Disabled": SubResource("Animation_mf33u"),
+&"Enabled": SubResource("Animation_5218k")
+}
+
+[node name="Cup" type="StaticBody2D" unique_id=453963528 groups=["Cups"]]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_mf33u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1751080889]
+scale = Vector2(0.404647, 0.404647)
+sprite_frames = SubResource("SpriteFrames_t7sk4")
+autoplay = "default"
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="." unique_id=184745281]
+position = Vector2(11, 3)
+scale = Vector2(0.404647, 0.404647)
+polygon = PackedVector2Array(74.05, -36.2, 71.85, -35.2, 71.85, -34.2, 65.85, -31.2, 35.85, -32.9, -41.35, -32.9, -114.15, -25.7, -121.05, -26.9, -124.35, -26.9, -103.15, 140.2, -103.15, 144.1, -89.15, 152, -89.15, 153.5, -70.15, 157.4, -70.15, 158.7, -24.35, 163.9, 10.85, 163.9, 42.95, 159.9, 50.05, 159.9, 66.95, 154.9, 71.15, 154.9, 79.15, 150.9, 81.55, 150.9, 88.45, 143.9, 90.35, 143.9, 111.65, -17.9, 111.65, -28.6, 103.45, -25.9, 99.85, -25.9, 89.05, -28.9, 82.35, -28.9)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1380586610]
+position = Vector2(-36, -11)
+rotation = -0.181575
+scale = Vector2(0.404647, 0.404647)
+shape = SubResource("RectangleShape2D_txe44")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1800568944]
+position = Vector2(55, -10)
+rotation = 0.124528
+scale = Vector2(0.404647, 0.404647)
+shape = SubResource("RectangleShape2D_txe44")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1407083628]
+scale = Vector2(0.404647, 0.404647)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2009500809]
+position = Vector2(25.5, -35.5)
+shape = SubResource("RectangleShape2D_mf33u")
+
+[node name="Button" type="Button" parent="." unique_id=1080741375]
+offset_left = -47.0
+offset_top = -68.0
+offset_right = 234.0
+offset_bottom = 270.0
+scale = Vector2(0.404647, 0.404647)
+theme_override_styles/normal = SubResource("StyleBoxFlat_mf33u")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5218k")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=841180910]
+libraries/ = SubResource("AnimationLibrary_5218k")
+autoplay = &"Enabled"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -1,0 +1,381 @@
+[gd_scene format=3 uid="uid://b686mfs8jrlt7"]
+
+[ext_resource type="Script" uid="uid://dyguoevtchlfr" path="res://system.gd" id="1_0b4ue"]
+[ext_resource type="Script" uid="uid://5ruqeecckqh6" path="res://level.gd" id="1_f2txt"]
+[ext_resource type="PackedScene" uid="uid://dvpyqm0cehyni" path="res://Cup.tscn" id="1_u52ul"]
+[ext_resource type="Script" uid="uid://crtrjpw45cafd" path="res://control.gd" id="2_oi3di"]
+[ext_resource type="PackedScene" uid="uid://6gsk17e5niim" path="res://pipe.tscn" id="2_vonw3"]
+[ext_resource type="PackedScene" uid="uid://rjorb5fngtxv" path="res://block.tscn" id="5_1ainy"]
+[ext_resource type="AudioStream" uid="uid://s7ha0d71xn7t" path="res://starostin-comedy-cartoon-funny-background-music-492540.mp3" id="7_n6hdu"]
+
+[sub_resource type="GDScript" id="GDScript_u52ul"]
+script/source = "extends ResourcePreloader
+
+@export var added_cups = 0
+@export var cups_nunber = 1
+@export var round = 1
+@export var turn = \"player1\"
+@export var player1_score = 0
+@export var player2_score = 0
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vonw3"]
+size = Vector2(20, 930)
+
+[node name="level" type="Node2D" unique_id=2041486496]
+script = ExtResource("1_f2txt")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1692353001]
+position = Vector2(462, 453)
+
+[node name="system" type="Node2D" parent="." unique_id=1347873651]
+script = ExtResource("1_0b4ue")
+
+[node name="Cup" parent="system" unique_id=1678979037 instance=ExtResource("1_u52ul")]
+position = Vector2(58, 805)
+
+[node name="Cup2" parent="system" unique_id=849768328 instance=ExtResource("1_u52ul")]
+position = Vector2(214, 805)
+
+[node name="Cup3" parent="system" unique_id=683295776 instance=ExtResource("1_u52ul")]
+position = Vector2(373, 805)
+
+[node name="Cup4" parent="system" unique_id=1701018996 instance=ExtResource("1_u52ul")]
+position = Vector2(528, 805)
+
+[node name="Cup5" parent="system" unique_id=634029250 instance=ExtResource("1_u52ul")]
+position = Vector2(684, 805)
+
+[node name="Cup6" parent="system" unique_id=1024258792 instance=ExtResource("1_u52ul")]
+position = Vector2(843, 805)
+
+[node name="ResourcePreloader" type="ResourcePreloader" parent="system" unique_id=922138800]
+script = SubResource("GDScript_u52ul")
+
+[node name="Control" type="Control" parent="system" unique_id=2003989390]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 901.0
+offset_bottom = 132.0
+script = ExtResource("2_oi3di")
+
+[node name="Button" type="Button" parent="system/Control" unique_id=1880159468]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 51.0
+offset_right = 114.0
+offset_bottom = 111.0
+
+[node name="Button2" type="Button" parent="system/Control" unique_id=131801120]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 51.0
+offset_right = 172.0
+offset_bottom = 111.0
+
+[node name="Button3" type="Button" parent="system/Control" unique_id=691743144]
+layout_mode = 0
+offset_left = 172.0
+offset_top = 51.0
+offset_right = 233.0
+offset_bottom = 111.0
+
+[node name="Button4" type="Button" parent="system/Control" unique_id=468245268]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 51.0
+offset_right = 291.0
+offset_bottom = 111.0
+
+[node name="Button5" type="Button" parent="system/Control" unique_id=1510257806]
+layout_mode = 0
+offset_left = 291.0
+offset_top = 51.0
+offset_right = 352.0
+offset_bottom = 111.0
+
+[node name="Button6" type="Button" parent="system/Control" unique_id=1205595032]
+layout_mode = 0
+offset_left = 349.0
+offset_top = 51.0
+offset_right = 410.0
+offset_bottom = 111.0
+
+[node name="Button7" type="Button" parent="system/Control" unique_id=1001092869]
+layout_mode = 0
+offset_left = 410.0
+offset_top = 51.0
+offset_right = 471.0
+offset_bottom = 111.0
+
+[node name="Button8" type="Button" parent="system/Control" unique_id=4956247]
+layout_mode = 0
+offset_left = 468.0
+offset_top = 51.0
+offset_right = 529.0
+offset_bottom = 111.0
+
+[node name="Button9" type="Button" parent="system/Control" unique_id=835920538]
+layout_mode = 0
+offset_left = 532.0
+offset_top = 50.0
+offset_right = 593.0
+offset_bottom = 110.0
+
+[node name="Button10" type="Button" parent="system/Control" unique_id=1098547812]
+layout_mode = 0
+offset_left = 590.0
+offset_top = 50.0
+offset_right = 651.0
+offset_bottom = 110.0
+
+[node name="Button11" type="Button" parent="system/Control" unique_id=289783934]
+layout_mode = 0
+offset_left = 651.0
+offset_top = 50.0
+offset_right = 712.0
+offset_bottom = 110.0
+
+[node name="Button12" type="Button" parent="system/Control" unique_id=1894700604]
+layout_mode = 0
+offset_left = 709.0
+offset_top = 50.0
+offset_right = 770.0
+offset_bottom = 110.0
+
+[node name="Button13" type="Button" parent="system/Control" unique_id=196647375]
+layout_mode = 0
+offset_left = 770.0
+offset_top = 50.0
+offset_right = 831.0
+offset_bottom = 110.0
+
+[node name="Cup7" parent="system" unique_id=1425517078 instance=ExtResource("1_u52ul")]
+position = Vector2(-1, 1058)
+scale = Vector2(53.56, 1)
+
+[node name="StaticBody2D" parent="system" unique_id=185478405 instance=ExtResource("5_1ainy")]
+position = Vector2(145, 756)
+
+[node name="StaticBody2D7" parent="system" unique_id=2119806079 instance=ExtResource("5_1ainy")]
+position = Vector2(-5, 754)
+
+[node name="StaticBody2D2" parent="system" unique_id=1514574520 instance=ExtResource("5_1ainy")]
+position = Vector2(302, 756)
+
+[node name="StaticBody2D3" parent="system" unique_id=651323011 instance=ExtResource("5_1ainy")]
+position = Vector2(458, 756)
+
+[node name="StaticBody2D4" parent="system" unique_id=395735819 instance=ExtResource("5_1ainy")]
+position = Vector2(616, 756)
+
+[node name="StaticBody2D5" parent="system" unique_id=1971615792 instance=ExtResource("5_1ainy")]
+position = Vector2(775, 756)
+
+[node name="StaticBody2D6" parent="system" unique_id=2026246700 instance=ExtResource("5_1ainy")]
+position = Vector2(921, 753)
+
+[node name="pipes" type="Node2D" parent="." unique_id=1371033777]
+
+[node name="Pipe" parent="pipes" unique_id=1869785809 instance=ExtResource("2_vonw3")]
+position = Vector2(82, 177)
+
+[node name="Pipe2" parent="pipes" unique_id=335548081 instance=ExtResource("2_vonw3")]
+position = Vector2(200, 177)
+
+[node name="Pipe3" parent="pipes" unique_id=88377823 instance=ExtResource("2_vonw3")]
+position = Vector2(326, 177)
+
+[node name="Pipe4" parent="pipes" unique_id=154843535 instance=ExtResource("2_vonw3")]
+position = Vector2(440, 177)
+
+[node name="Pipe5" parent="pipes" unique_id=789326935 instance=ExtResource("2_vonw3")]
+position = Vector2(561, 177)
+
+[node name="Pipe6" parent="pipes" unique_id=1972840264 instance=ExtResource("2_vonw3")]
+position = Vector2(684, 177)
+
+[node name="Pipe7" parent="pipes" unique_id=1747644259 instance=ExtResource("2_vonw3")]
+position = Vector2(796, 177)
+
+[node name="Pipe8" parent="pipes" unique_id=1306396822 instance=ExtResource("2_vonw3")]
+position = Vector2(151, 278)
+
+[node name="Pipe15" parent="pipes" unique_id=822639707 instance=ExtResource("2_vonw3")]
+position = Vector2(44, 278)
+
+[node name="Pipe9" parent="pipes" unique_id=1049091909 instance=ExtResource("2_vonw3")]
+position = Vector2(269, 278)
+
+[node name="Pipe10" parent="pipes" unique_id=1429918121 instance=ExtResource("2_vonw3")]
+position = Vector2(395, 278)
+
+[node name="Pipe11" parent="pipes" unique_id=1485195984 instance=ExtResource("2_vonw3")]
+position = Vector2(509, 278)
+
+[node name="Pipe12" parent="pipes" unique_id=513178266 instance=ExtResource("2_vonw3")]
+position = Vector2(630, 278)
+
+[node name="Pipe13" parent="pipes" unique_id=1774554364 instance=ExtResource("2_vonw3")]
+position = Vector2(753, 278)
+
+[node name="Pipe14" parent="pipes" unique_id=1217868904 instance=ExtResource("2_vonw3")]
+position = Vector2(865, 278)
+
+[node name="Pipe16" parent="pipes" unique_id=143647682 instance=ExtResource("2_vonw3")]
+position = Vector2(80, 374)
+
+[node name="Pipe17" parent="pipes" unique_id=747224695 instance=ExtResource("2_vonw3")]
+position = Vector2(198, 374)
+
+[node name="Pipe18" parent="pipes" unique_id=1570848084 instance=ExtResource("2_vonw3")]
+position = Vector2(324, 374)
+
+[node name="Pipe19" parent="pipes" unique_id=1486795599 instance=ExtResource("2_vonw3")]
+position = Vector2(438, 374)
+
+[node name="Pipe20" parent="pipes" unique_id=1862884215 instance=ExtResource("2_vonw3")]
+position = Vector2(559, 374)
+
+[node name="Pipe21" parent="pipes" unique_id=1758294640 instance=ExtResource("2_vonw3")]
+position = Vector2(682, 374)
+
+[node name="Pipe22" parent="pipes" unique_id=1123018474 instance=ExtResource("2_vonw3")]
+position = Vector2(794, 374)
+
+[node name="Pipe23" parent="pipes" unique_id=1294679154 instance=ExtResource("2_vonw3")]
+position = Vector2(149, 475)
+
+[node name="Pipe24" parent="pipes" unique_id=895535674 instance=ExtResource("2_vonw3")]
+position = Vector2(42, 475)
+
+[node name="Pipe25" parent="pipes" unique_id=847759666 instance=ExtResource("2_vonw3")]
+position = Vector2(267, 475)
+
+[node name="Pipe26" parent="pipes" unique_id=2144487360 instance=ExtResource("2_vonw3")]
+position = Vector2(393, 475)
+
+[node name="Pipe27" parent="pipes" unique_id=1541139216 instance=ExtResource("2_vonw3")]
+position = Vector2(507, 475)
+
+[node name="Pipe28" parent="pipes" unique_id=1917035294 instance=ExtResource("2_vonw3")]
+position = Vector2(628, 475)
+
+[node name="Pipe29" parent="pipes" unique_id=1481188041 instance=ExtResource("2_vonw3")]
+position = Vector2(751, 475)
+
+[node name="Pipe30" parent="pipes" unique_id=453680173 instance=ExtResource("2_vonw3")]
+position = Vector2(863, 475)
+
+[node name="Pipe31" parent="pipes" unique_id=1626580774 instance=ExtResource("2_vonw3")]
+position = Vector2(91, 569)
+
+[node name="Pipe32" parent="pipes" unique_id=1036387959 instance=ExtResource("2_vonw3")]
+position = Vector2(209, 569)
+
+[node name="Pipe33" parent="pipes" unique_id=1668458497 instance=ExtResource("2_vonw3")]
+position = Vector2(335, 569)
+
+[node name="Pipe34" parent="pipes" unique_id=1800273141 instance=ExtResource("2_vonw3")]
+position = Vector2(449, 569)
+
+[node name="Pipe35" parent="pipes" unique_id=1715794365 instance=ExtResource("2_vonw3")]
+position = Vector2(570, 569)
+
+[node name="Pipe36" parent="pipes" unique_id=2049914707 instance=ExtResource("2_vonw3")]
+position = Vector2(693, 569)
+
+[node name="Pipe37" parent="pipes" unique_id=1585117463 instance=ExtResource("2_vonw3")]
+position = Vector2(805, 569)
+
+[node name="Pipe38" parent="pipes" unique_id=658972059 instance=ExtResource("2_vonw3")]
+position = Vector2(160, 670)
+
+[node name="Pipe39" parent="pipes" unique_id=1349243527 instance=ExtResource("2_vonw3")]
+position = Vector2(53, 670)
+
+[node name="Pipe40" parent="pipes" unique_id=910386990 instance=ExtResource("2_vonw3")]
+position = Vector2(278, 670)
+
+[node name="Pipe41" parent="pipes" unique_id=1787410627 instance=ExtResource("2_vonw3")]
+position = Vector2(404, 670)
+
+[node name="Pipe42" parent="pipes" unique_id=1418854352 instance=ExtResource("2_vonw3")]
+position = Vector2(518, 670)
+
+[node name="Pipe43" parent="pipes" unique_id=425588591 instance=ExtResource("2_vonw3")]
+position = Vector2(639, 670)
+
+[node name="Pipe44" parent="pipes" unique_id=382715198 instance=ExtResource("2_vonw3")]
+position = Vector2(762, 670)
+
+[node name="Pipe45" parent="pipes" unique_id=1866059865 instance=ExtResource("2_vonw3")]
+position = Vector2(874, 670)
+
+[node name="Edges" type="Node2D" parent="." unique_id=1432884419]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Edges" unique_id=451242715]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Edges/StaticBody2D" unique_id=145190816]
+position = Vector2(-31, 455)
+shape = SubResource("RectangleShape2D_vonw3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Edges/StaticBody2D" unique_id=1352203135]
+position = Vector2(940, 444)
+shape = SubResource("RectangleShape2D_vonw3")
+
+[node name="Control" type="Control" parent="." unique_id=938648184]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Control" unique_id=763154489]
+layout_mode = 0
+offset_left = 121.0
+offset_top = 50.0
+offset_right = 205.0
+offset_bottom = 73.0
+theme_override_font_sizes/font_size = 40
+text = "P1 Score: 0"
+
+[node name="Label2" type="Label" parent="Control" unique_id=1599411585]
+layout_mode = 0
+offset_left = 507.0
+offset_top = 50.0
+offset_right = 715.0
+offset_bottom = 105.0
+theme_override_font_sizes/font_size = 40
+text = "P2 Score: 0"
+
+[node name="Label3" type="Label" parent="Control" unique_id=1984395629]
+layout_mode = 0
+offset_left = 385.0
+offset_top = 17.0
+offset_right = 447.0
+offset_bottom = 40.0
+text = "Player 1 - round1"
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1968377330]
+stream = ExtResource("7_n6hdu")
+autoplay = true
+parameters/looping = true
+
+[connection signal="pressed" from="system/Control/Button" to="system/Control" method="_on_button_pressed"]
+[connection signal="pressed" from="system/Control/Button2" to="system/Control" method="_on_button_pressed"]
+[connection signal="pressed" from="system/Control/Button3" to="system/Control" method="_on_button_pressed"]
+[connection signal="pressed" from="system/Control/Button4" to="system/Control" method="_on_button_pressed"]
+[connection signal="pressed" from="system/Control/Button5" to="system/Control" method="_on_button_pressed"]
+[connection signal="pressed" from="system/Control/Button6" to="system/Control" method="_on_button_pressed"]
+[connection signal="pressed" from="system/Control/Button7" to="system/Control" method="_on_button_pressed"]
+[connection signal="pressed" from="system/Control/Button8" to="system/Control" method="_on_button_pressed"]
+[connection signal="pressed" from="system/Control/Button9" to="system/Control" method="_on_button_pressed"]
+[connection signal="pressed" from="system/Control/Button10" to="system/Control" method="_on_button_pressed"]
+[connection signal="pressed" from="system/Control/Button11" to="system/Control" method="_on_button_pressed"]
+[connection signal="pressed" from="system/Control/Button12" to="system/Control" method="_on_button_pressed"]
+[connection signal="pressed" from="system/Control/Button13" to="system/Control" method="_on_button_pressed"]

@@ -1,0 +1,43 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
+[application]
+
+config/name="Ball Challange"
+run/main_scene="uid://b686mfs8jrlt7"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+WinGetter="*uid://b6pc4awciqy7n"
+
+[display]
+
+window/size/viewport_width=900
+window/size/viewport_height=900
+window/size/mode=1
+window/energy_saving/keep_screen_on=false
+window/stretch/mode="canvas_items"
+window/stretch/scale=0.9
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

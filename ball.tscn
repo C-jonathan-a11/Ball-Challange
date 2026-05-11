@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://c3ew20p13x60h"]
+
+[ext_resource type="AudioStream" uid="uid://caqlgp2imvnyi" path="res://freesound_community-flasks-75440.mp3" id="2_ktgx5"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_vonw3"]
+bounce = 0.5
+
+[sub_resource type="GDScript" id="GDScript_x8fbi"]
+script/source = "extends RigidBody2D
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if !$FX.playing:
+		$FX.play()
+"
+
+[sub_resource type="SphereMesh" id="SphereMesh_oi3di"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vonw3"]
+
+[node name="ball" type="RigidBody2D" groups=["ball"]]
+collision_layer = 2
+collision_mask = 2
+physics_material_override = SubResource("PhysicsMaterial_vonw3")
+script = SubResource("GDScript_x8fbi")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+scale = Vector2(21.0168, 21.0168)
+mesh = SubResource("SphereMesh_oi3di")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_vonw3")
+
+[node name="FX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_ktgx5")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_vonw3")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
